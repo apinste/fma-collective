@@ -22,7 +22,9 @@
       const years = (p.years || []).map((y) => `<span class="year-tag">SDCC ${esc(y)}</span>`).join("");
       return `
         <li class="panelist-card">
-          <div class="panelist-avatar" aria-hidden="true">${esc(initials(p.name))}</div>
+          ${p.photo
+            ? `<img class="panelist-photo" src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}" loading="lazy" width="480" height="617">`
+            : `<div class="panelist-avatar" aria-hidden="true">${esc(initials(p.name))}</div>`}
           <div>
             <h4 class="panelist-name">${nameHtml}</h4>
             <p class="panelist-style">${esc(p.style || "")}</p>

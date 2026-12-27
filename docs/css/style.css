@@ -421,15 +421,14 @@ h3 {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.75rem;
 }
 .panelist-card {
   display: grid;
-  grid-template-columns: 72px 1fr;
-  gap: 1rem;
-  align-items: start;
-  padding: 1.2rem;
+  gap: 0.9rem;
+  align-content: start;
+  padding: 0.9rem 0.9rem 1.2rem;
   color: var(--ink);
   background: var(--paper);
   border: var(--border);
@@ -438,6 +437,14 @@ h3 {
 }
 .panelist-card:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 rgba(252, 209, 22, 0.6); }
 
+.panelist-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border: 3px solid var(--ink);
+  background: var(--paper-dark);
+}
 .panelist-avatar {
   width: 72px;
   height: 72px;
