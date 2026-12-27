@@ -16,7 +16,7 @@ The site is a static page served from the `docs/` folder with GitHub Pages.
 | Logo / favicon | `docs/img/sun.png`, `docs/img/sun-icon.png` |
 
 Panelists with an empty `url` show as plain text until a link is added.
-Each panelist has a `group` of `host`, `main` or `guest`, which decides
+Each panelist has a `group` of `main` or `guest`, which decides
 which tier they appear under.
 
 The "Book the Panel" button in `docs/index.html` sends mail to the panel

@@ -83,14 +83,15 @@
     const m = String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : "";
   };
-  // Recap lineups follow the roster order in panelists.js (host, then
-  // main panelists in listed order, then guests). Names not on the
+  // Recap lineups: the host first, then the roster order in panelists.js
+  // (main panelists in listed order, then guests). Names not on the
   // roster keep their written order after everyone else.
   const rosterIndex = {};
   if (typeof PANELISTS !== "undefined" && Array.isArray(PANELISTS)) {
     PANELISTS.forEach((p, i) => { rosterIndex[p.name.toLowerCase()] = i; });
   }
   const rosterRank = (label) => {
+    if (/\(host\)/i.test(label)) return -1;
     const key = String(label).replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase();
     return key in rosterIndex ? rosterIndex[key] : Number.MAX_SAFE_INTEGER;
   };

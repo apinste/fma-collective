@@ -348,7 +348,45 @@ h3 {
 
 /* ---------- About ---------- */
 .about { background: var(--paper); border-bottom: var(--border); }
-.about-grid { display: grid; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.host-card {
+  justify-self: center;
+  width: min(320px, 100%);
+  padding: 0.9rem 0.9rem 1.1rem;
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  transform: rotate(1.5deg);
+  text-align: center;
+}
+.host-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border: 3px solid var(--ink);
+}
+.host-name {
+  margin: 0.8rem 0 0.1rem;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.host-title {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--red);
+}
 .about-copy p { max-width: 65ch; }
 
 .speech-bubble {
@@ -696,6 +734,7 @@ h3 {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
   .recap-card { grid-template-columns: 1fr; }
   .recap-video { border-right: 0; border-bottom: var(--border); }
   .footer-grid { grid-template-columns: 1fr; }

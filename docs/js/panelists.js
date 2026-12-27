@@ -3,8 +3,7 @@
 //  Add, remove or edit panelists here. Each entry renders as a
 //  card in the Panelists section.
 //
-//  group: "host"  -> Host & lead organizer (shown first)
-//         "main"  -> Main panelists who take part regularly
+//  group: "main"  -> Main panelists who take part regularly
 //         "guest" -> Guest panelists who join for specific slots
 //
 //  photo: path to a portrait, relative to docs/. Leave "" to show
@@ -13,10 +12,6 @@
 //  the card shows the name without a link.
 // ============================================================
 const PANELIST_GROUPS = [
-  {
-    key: "host",
-    title: "Host & Lead Organizer"
-  },
   {
     key: "main",
     title: "Main Panelists"
@@ -28,17 +23,6 @@ const PANELIST_GROUPS = [
 ];
 
 const PANELISTS = [
-  // ----- Host -----
-  {
-    name: "Julius V. Francisco",
-    photo: "img/panelists/julius-francisco.jpg",
-    style: "Host and lead organizer",
-    role: "Organizes and promotes the FMA panels and hosts every session. Took the panel to several conventions before its 2024 San Diego Comic-Con debut.",
-    url: "",
-    group: "host",
-    years: [2024, 2025]
-  },
-
   // ----- Main panelists -----
   {
     name: "Arlene Pinpin Stevens",
