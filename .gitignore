@@ -6,3 +6,8 @@ riderModule.iml
 .idea/
 .vs/
 /Panelists/
+# source artwork kept out of the public repo; web copies live in docs/img
+/*.png
+/*.jpg
+/*.jpeg
+/*.heic
