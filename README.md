@@ -17,7 +17,7 @@ The site is a static page served from the `docs/` folder with GitHub Pages.
 
 Panelists with an empty `url` show as plain text until a link is added.
 The "Book the Panel" button in `docs/index.html` points at a placeholder
-email address; replace `hello@example.com` with the real contact.
+email address; replace `trainpekiti@gmail.com` with the real contact.
 
 ## Local preview
 
