@@ -15,18 +15,15 @@
 const PANELIST_GROUPS = [
   {
     key: "host",
-    title: "Host & Lead Organizer",
-    blurb: "Runs the show, books the slots and brought Filipino Martial Arts to the Comic-Con stage."
+    title: "Host & Lead Organizer"
   },
   {
     key: "main",
-    title: "Main Panelists",
-    blurb: "The core roster. These instructors and authors take part in every panel."
+    title: "Main Panelists"
   },
   {
     key: "guest",
-    title: "Guest Panelists",
-    blurb: "Specialists who join us for specific panels and bring extra depth in their arts."
+    title: "Guest Panelists"
   }
 ];
 

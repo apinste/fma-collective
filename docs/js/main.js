@@ -44,7 +44,6 @@
       const head = g.title
         ? `<div class="panelist-group-head">
              <h3 class="panelist-group-title">${esc(g.title)}</h3>
-             <p class="panelist-group-blurb">${esc(g.blurb || "")}</p>
            </div>`
         : "";
       return `
