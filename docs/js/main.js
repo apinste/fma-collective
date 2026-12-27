@@ -55,21 +55,61 @@
     }).join("");
   }
 
-  // ----- Events -----
+  // ----- Events (upcoming) -----
   const events = document.getElementById("event-list");
   if (events && typeof EVENTS !== "undefined" && Array.isArray(EVENTS)) {
-    events.innerHTML = EVENTS.map((e) => {
-      const link = e.url
-        ? `<a class="event-link" href="${esc(e.url)}" target="_blank" rel="noopener">Details &rarr;</a>`
+    if (!EVENTS.length) {
+      events.innerHTML = `<li class="event-empty">No panels on the calendar yet. Check back soon, or scroll down for recaps of past panels.</li>`;
+    } else {
+      events.innerHTML = EVENTS.map((ev) => {
+        const link = ev.url
+          ? `<a class="event-link" href="${esc(ev.url)}" target="_blank" rel="noopener">Details &rarr;</a>`
+          : "";
+        return `
+          <li class="event-card upcoming">
+            <span class="event-badge">Next Up</span>
+            <p class="event-date">${esc(ev.date)}</p>
+            <h3 class="event-title">${esc(ev.title)}</h3>
+            <p class="event-venue">${esc(ev.venue)}</p>
+            <p class="event-desc">${esc(ev.description || "")}</p>
+            ${link}
+          </li>`;
+      }).join("");
+    }
+  }
+
+  // ----- Recaps (past) -----
+  const youtubeId = (url) => {
+    if (!url) return "";
+    const m = String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : "";
+  };
+  const recaps = document.getElementById("recap-list");
+  if (recaps && typeof RECAPS !== "undefined" && Array.isArray(RECAPS)) {
+    recaps.innerHTML = RECAPS.map((r) => {
+      const id = youtubeId(r.video);
+      const media = id
+        ? `<div class="recap-video">
+             <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(r.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+           </div>`
+        : `<div class="recap-video recap-video-empty"><span>Video coming soon</span></div>`;
+      const people = (r.panelists || []).length
+        ? `<p class="recap-label">On the panel</p>
+           <ul class="recap-people">${r.panelists.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
+        : "";
+      const links = (r.links || []).length
+        ? `<ul class="recap-links">${r.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} &rarr;</a></li>`).join("")}</ul>`
         : "";
       return `
-        <li class="event-card${e.upcoming ? " upcoming" : ""}">
-          <span class="event-badge">${e.upcoming ? "Next Up" : "Recap"}</span>
-          <p class="event-date">${esc(e.date)}</p>
-          <h3 class="event-title">${esc(e.title)}</h3>
-          <p class="event-venue">${esc(e.venue)}</p>
-          <p class="event-desc">${esc(e.description)}</p>
-          ${link}
+        <li class="recap-card">
+          ${media}
+          <div class="recap-body">
+            <p class="event-date">${esc(r.venue)} &middot; ${esc(r.date)}</p>
+            <h3 class="recap-title">${esc(r.title)}</h3>
+            <p class="recap-summary">${esc(r.summary || "")}</p>
+            ${people}
+            ${links}
+          </div>
         </li>`;
     }).join("");
   }
