@@ -348,12 +348,7 @@ h3 {
 
 /* ---------- About ---------- */
 .about { background: var(--paper); border-bottom: var(--border); }
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.6fr 1fr;
-  gap: 3rem;
-  align-items: start;
-}
+.about-grid { display: grid; }
 .about-copy p { max-width: 65ch; }
 
 .speech-bubble {
@@ -398,31 +393,6 @@ h3 {
   color: var(--red);
 }
 .speech-bubble p:last-child { margin-bottom: 0; }
-
-.about-side { display: grid; gap: 1.5rem; }
-.stat-card {
-  padding: 1.2rem 1.4rem;
-  border: var(--border);
-  box-shadow: var(--shadow);
-  display: grid;
-  gap: 0.2rem;
-}
-.stat-red { background: var(--red); color: var(--white); transform: rotate(-1.5deg); }
-.stat-blue { background: var(--blue); color: var(--white); transform: rotate(1deg); }
-.stat-yellow { background: var(--yellow); color: var(--ink); transform: rotate(-1deg); }
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 3.4rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
-}
-.stat-label {
-  font-family: var(--font-head);
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
 
 /* ---------- Panelists ---------- */
 .panelists { background: var(--ink); color: var(--paper); border-bottom: 4px solid var(--yellow); }
@@ -726,7 +696,6 @@ h3 {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; }
   .recap-card { grid-template-columns: 1fr; }
   .recap-video { border-right: 0; border-bottom: var(--border); }
   .footer-grid { grid-template-columns: 1fr; }
