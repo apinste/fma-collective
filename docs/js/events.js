@@ -7,7 +7,8 @@
 //  RECAPS: panels that already happened. Newest first.
 //    title, venue, date
 //    summary   -> a short write-up of what the panel covered
-//    panelists -> names in the order they sat on the panel
+//    panelists -> names; the page sorts them into roster order
+//                 (host, main panelists, then guests) automatically
 //    video     -> a YouTube link (watch, youtu.be or shorts URL);
 //                 leave "" until the video is up
 //    links     -> extra links such as photos or a recap article
@@ -31,7 +32,7 @@ const RECAPS = [
     venue: "San Diego Comic-Con",
     date: "July 2025",
     summary: "Our second year on the SDCC stage. The panel picked up where 2024 left off, pairing master instructors with working stunt professionals to show how Kali, Arnis and Eskrima techniques get translated for the camera, and what gets lost or kept when a traditional art becomes a fight scene.",
-    panelists: ["Julius V. Francisco (host)", "Ron Balicki", "Arlene Pinpin Stevens", "Alvin Catacutan", "Clarrel Pope", "Alex Ercia"],
+    panelists: ["Julius V. Francisco (host)", "Arlene Pinpin Stevens", "Ron Balicki", "Alvin Catacutan", "Alex Ercia", "Clarrel Pope"],
     video: "",
     links: []
   },
@@ -40,7 +41,7 @@ const RECAPS = [
     venue: "San Diego Comic-Con",
     date: "July 2024",
     summary: "The first-ever Filipino Martial Arts panel at San Diego Comic-Con. Instructors from several FMA lineages joined a best-selling author to trace the arts from the Philippines into Hollywood choreography, comic book pages and video games, and to talk about why the culture behind the techniques matters as much as the techniques themselves.",
-    panelists: ["Julius V. Francisco (host)", "Arlene Pinpin Stevens", "Alvin Catacutan", "Aiodhan M. Cochrane", "Ron Balicki", "Steven Barnes", "Sachi Villareal"],
+    panelists: ["Julius V. Francisco (host)", "Arlene Pinpin Stevens", "Ron Balicki", "Alvin Catacutan", "Sachi Villareal", "Steven Barnes", "Aiodhan M. Cochrane"],
     video: "",
     links: []
   }

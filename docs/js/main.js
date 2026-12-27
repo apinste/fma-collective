@@ -83,6 +83,22 @@
     const m = String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : "";
   };
+  // Recap lineups follow the roster order in panelists.js (host, then
+  // main panelists in listed order, then guests). Names not on the
+  // roster keep their written order after everyone else.
+  const rosterIndex = {};
+  if (typeof PANELISTS !== "undefined" && Array.isArray(PANELISTS)) {
+    PANELISTS.forEach((p, i) => { rosterIndex[p.name.toLowerCase()] = i; });
+  }
+  const rosterRank = (label) => {
+    const key = String(label).replace(/\s*\(.*?\)\s*/g, "").trim().toLowerCase();
+    return key in rosterIndex ? rosterIndex[key] : Number.MAX_SAFE_INTEGER;
+  };
+  const orderPanelists = (names) => names
+    .map((n, i) => ({ n, i, r: rosterRank(n) }))
+    .sort((x, y) => x.r - y.r || x.i - y.i)
+    .map((x) => x.n);
+
   const recaps = document.getElementById("recap-list");
   if (recaps && typeof RECAPS !== "undefined" && Array.isArray(RECAPS)) {
     recaps.innerHTML = RECAPS.map((r) => {
@@ -92,9 +108,10 @@
              <iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(r.title)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
            </div>`
         : `<div class="recap-video recap-video-empty"><span>Video coming soon</span></div>`;
-      const people = (r.panelists || []).length
+      const lineup = orderPanelists(r.panelists || []);
+      const people = lineup.length
         ? `<p class="recap-label">On the panel</p>
-           <ul class="recap-people">${r.panelists.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
+           <ul class="recap-people">${lineup.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>`
         : "";
       const links = (r.links || []).length
         ? `<ul class="recap-links">${r.links.map((l) => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} &rarr;</a></li>`).join("")}</ul>`
