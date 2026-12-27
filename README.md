@@ -15,6 +15,10 @@ The site is a static page served from the `docs/` folder with GitHub Pages.
 | Colors, fonts, layout | `docs/css/style.css` |
 | Logo / favicon | `docs/img/sun.svg` |
 
+Panelists with an empty `url` show as plain text until a link is added.
+Each panelist has a `group` of `host`, `main` or `guest`, which decides
+which tier they appear under.
+
 The "Book the Panel" button in `docs/index.html` sends mail to the panel
 contact address; change the `mailto:` link there if the address changes.
 
