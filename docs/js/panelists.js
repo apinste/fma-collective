@@ -53,6 +53,24 @@ const PANELISTS = [
     years: [2024, 2025]
   },
   {
+    name: "Ron Balicki",
+    photo: "img/panelists/ron-balicki.jpg",
+    style: "Martial Arts Research Systems",
+    role: "Instructor under Dan Inosanto, actor and fight choreographer.",
+    url: "https://marsonline.ronbalicki.com/",
+    group: "main",
+    years: [2024, 2025]
+  },
+  {
+    name: "Alvin Catacutan",
+    photo: "img/panelists/alvin-catacutan.jpg",
+    style: "Pamana Kali",
+    role: "Instructor and panelist.",
+    url: "https://www.pamanakali.com/",
+    group: "main",
+    years: [2024, 2025]
+  },
+  {
     name: "Sachi Villareal",
     photo: "img/panelists/sachi-villareal.jpg",
     style: "Lightning Scientific Arnis",
@@ -78,24 +96,6 @@ const PANELISTS = [
     url: "https://www.steven-barnes.com",
     group: "main",
     years: [2024]
-  },
-  {
-    name: "Ron Balicki",
-    photo: "img/panelists/ron-balicki.jpg",
-    style: "Martial Arts Research Systems",
-    role: "Instructor under Dan Inosanto, actor and fight choreographer.",
-    url: "https://marsonline.ronbalicki.com/",
-    group: "main",
-    years: [2024, 2025]
-  },
-  {
-    name: "Alvin Catacutan",
-    photo: "img/panelists/alvin-catacutan.jpg",
-    style: "Pamana Kali",
-    role: "Instructor and panelist.",
-    url: "https://www.pamanakali.com/",
-    group: "main",
-    years: [2024, 2025]
   },
 
   // ----- Guest panelists -----
