@@ -96,10 +96,10 @@ const PANELISTS = [
   {
     name: "Nelita Villezon",
     group: "guest",
-    style: "",
-    role: "Panelist.",
+    style: "Martial arts trainer and fitness coach",
+    role: "Known online as Nelita V and \"Sensei Bae.\" Martial arts trainer, fitness coach, model and actress raised in Los Angeles.",
     photo: "img/panelists/nelita-villezon.jpg",
-    url: "",
+    url: "https://www.imdb.com/name/nm11656779/",
     events: ["LACC 2025"]
   }
 ];
