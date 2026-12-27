@@ -22,6 +22,12 @@ which tier they appear under.
 The "Book the Panel" button in `docs/index.html` sends mail to the panel
 contact address; change the `mailto:` link there if the address changes.
 
+## Cache busting
+
+The stylesheet and script tags in `docs/index.html` carry a `?v=` version
+string. Bump it whenever you change CSS or JS so visitors get the new files
+right away instead of a cached copy.
+
 ## Local preview
 
 Open `docs/index.html` in a browser, or run any static server from `docs/`:
