@@ -33,9 +33,7 @@ const RECAPS = [
     summary: "Our second year on the SDCC stage. The panel picked up where 2024 left off, pairing master instructors with working stunt professionals to show how Kali, Arnis and Eskrima techniques get translated for the camera, and what gets lost or kept when a traditional art becomes a fight scene.",
     panelists: ["Julius V. Francisco (host)", "Ron Balicki", "Arlene Pinpin Stevens", "Alvin Catacutan", "Clarrel Pope", "Alex Ercia"],
     video: "",
-    links: [
-      { label: "Photos on Train Pekiti", url: "https://www.trainpekiti.com/fma-at-comic-cons" }
-    ]
+    links: []
   },
   {
     title: "Camera, Culture, and Combat: Unveiling the Filipino Martial Arts Legacy in Comics, Film and Television",
@@ -44,8 +42,6 @@ const RECAPS = [
     summary: "The first-ever Filipino Martial Arts panel at San Diego Comic-Con. Instructors from several FMA lineages joined a best-selling author to trace the arts from the Philippines into Hollywood choreography, comic book pages and video games, and to talk about why the culture behind the techniques matters as much as the techniques themselves.",
     panelists: ["Julius V. Francisco (host)", "Arlene Pinpin Stevens", "Alvin Catacutan", "Aiodhan M. Cochrane", "Ron Balicki", "Steven Barnes", "Sachi Villareal"],
     video: "",
-    links: [
-      { label: "Photos on Train Pekiti", url: "https://www.trainpekiti.com/fma-at-comic-cons" }
-    ]
+    links: []
   }
 ];

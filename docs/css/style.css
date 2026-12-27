@@ -849,7 +849,7 @@ h3 {
 .site-footer { background: var(--ink); color: var(--paper); padding: 3.5rem 0 1.5rem; }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-columns: 1.4fr 1fr;
   gap: 2rem;
 }
 .footer-brand .brand-sun { width: 64px; height: 64px; margin-bottom: 0.6rem; }
@@ -882,7 +882,7 @@ h3 {
   .about-grid { grid-template-columns: 1fr; }
   .recap-card { grid-template-columns: 1fr; }
   .recap-video { border-right: 0; border-bottom: var(--border); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 720px) {
