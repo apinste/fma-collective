@@ -849,9 +849,12 @@ h3 {
 .site-footer { background: var(--ink); color: var(--paper); padding: 3.5rem 0 1.5rem; }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
+  justify-items: center;
+  text-align: center;
 }
+.footer-brand .brand-sun { margin-inline: auto; }
 .footer-brand .brand-sun { width: 64px; height: 64px; margin-bottom: 0.6rem; }
 .footer-brand .brand-text { color: var(--white); }
 .footer-tag { margin: 0.4rem 0 0; opacity: 0.8; }
