@@ -438,26 +438,16 @@ h3 {
 .panelists .eyebrow { background: var(--red); }
 
 .panelist-group + .panelist-group { margin-top: 3rem; }
-.panelist-group-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.6rem 1rem;
-  margin-bottom: 1.4rem;
-  padding-bottom: 0.6rem;
-  border-bottom: 3px solid var(--yellow);
-}
 .panelist-group-title {
-  margin: 0;
+  margin: 0 0 1.4rem;
+  padding-bottom: 0.6rem;
   font-family: var(--font-display);
   font-size: 2rem;
   letter-spacing: 0.05em;
   color: var(--white);
+  border-bottom: 3px solid var(--yellow);
 }
-.panelist-group-blurb { margin: 0; opacity: 0.85; }
-.panelist-group.host .panelist-group-head { border-bottom-color: var(--red); }
-.panelist-group.guest .panelist-group-head { border-bottom-color: var(--paper); }
-.panelist-group.host .panelist-card { box-shadow: 5px 5px 0 rgba(252, 209, 22, 0.55); }
+.panelist-group.guest .panelist-group-title { border-bottom-color: var(--paper); }
 .panelist-group.guest .panelist-card { box-shadow: 5px 5px 0 rgba(0, 56, 168, 0.5); }
 
 .panelist-grid {
@@ -503,8 +493,6 @@ h3 {
   border-radius: 50%;
   box-shadow: 2px 2px 0 var(--shadow-ink);
 }
-.panelist-card:nth-child(3n+2) .panelist-avatar { background: var(--red); }
-.panelist-card:nth-child(3n) .panelist-avatar { background: var(--yellow); color: var(--ink); }
 
 .panelist-name {
   margin: 0 0 0.2rem;

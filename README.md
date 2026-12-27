@@ -16,8 +16,9 @@ The site is a static page served from the `docs/` folder with GitHub Pages.
 | Logo / favicon | `docs/img/sun.png`, `docs/img/sun-icon.png` |
 
 Panelists with an empty `url` show as plain text until a link is added.
-Each panelist has a `group` of `main` or `guest`, which decides
-which tier they appear under.
+Panelists appear in the order listed within their `group` (`main` or
+`guest`). The `events` field holds
+convention tags such as "SDCC 2024" or "LACC 2025".
 
 The "Book the Panel" button in `docs/index.html` sends mail to the panel
 contact address; change the `mailto:` link there if the address changes.

@@ -19,7 +19,8 @@
       const nameHtml = p.url
         ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`
         : `<span class="pending" title="Website coming soon">${esc(p.name)}</span>`;
-      const years = (p.years || []).map((y) => `<span class="year-tag">SDCC ${esc(y)}</span>`).join("");
+      const tags = (p.events || []).map((t) => `<span class="year-tag">${esc(t)}</span>`).join("");
+      const style = p.style ? `<p class="panelist-style">${esc(p.style)}</p>` : "";
       return `
         <li class="panelist-card">
           ${p.photo
@@ -27,25 +28,21 @@
             : `<div class="panelist-avatar" aria-hidden="true">${esc(initials(p.name))}</div>`}
           <div>
             <h4 class="panelist-name">${nameHtml}</h4>
-            <p class="panelist-style">${esc(p.style || "")}</p>
+            ${style}
             <p class="panelist-role">${esc(p.role || "")}</p>
-            <div class="panelist-years">${years}</div>
+            <div class="panelist-years">${tags}</div>
           </div>
         </li>`;
     };
 
     const groups = (typeof PANELIST_GROUPS !== "undefined" && Array.isArray(PANELIST_GROUPS))
       ? PANELIST_GROUPS
-      : [{ key: "", title: "", blurb: "" }];
+      : [{ key: "", title: "" }];
 
     list.innerHTML = groups.map((g) => {
       const members = PANELISTS.filter((p) => (p.group || "") === g.key);
       if (!members.length) return "";
-      const head = g.title
-        ? `<div class="panelist-group-head">
-             <h3 class="panelist-group-title">${esc(g.title)}</h3>
-           </div>`
-        : "";
+      const head = g.title ? `<h3 class="panelist-group-title">${esc(g.title)}</h3>` : "";
       return `
         <section class="panelist-group ${esc(g.key)}">
           ${head}
@@ -83,8 +80,7 @@
     const m = String(url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/);
     return m ? m[1] : "";
   };
-  // Recap lineups: the host first, then the roster order in panelists.js
-  // (main panelists in listed order, then guests). Names not on the
+  // Recap lineups: the host first, then the roster order in panelists.js. Names not on the
   // roster keep their written order after everyone else.
   const rosterIndex = {};
   if (typeof PANELISTS !== "undefined" && Array.isArray(PANELISTS)) {
