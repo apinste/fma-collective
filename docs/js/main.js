@@ -15,7 +15,7 @@
   // ----- Panelists -----
   const list = document.getElementById("panelist-list");
   if (list && typeof PANELISTS !== "undefined" && Array.isArray(PANELISTS)) {
-    list.innerHTML = PANELISTS.map((p) => {
+    const card = (p) => {
       const nameHtml = p.url
         ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>`
         : `<span class="pending" title="Website coming soon">${esc(p.name)}</span>`;
@@ -24,12 +24,32 @@
         <li class="panelist-card">
           <div class="panelist-avatar" aria-hidden="true">${esc(initials(p.name))}</div>
           <div>
-            <h3 class="panelist-name">${nameHtml}</h3>
+            <h4 class="panelist-name">${nameHtml}</h4>
             <p class="panelist-style">${esc(p.style || "")}</p>
             <p class="panelist-role">${esc(p.role || "")}</p>
             <div class="panelist-years">${years}</div>
           </div>
         </li>`;
+    };
+
+    const groups = (typeof PANELIST_GROUPS !== "undefined" && Array.isArray(PANELIST_GROUPS))
+      ? PANELIST_GROUPS
+      : [{ key: "", title: "", blurb: "" }];
+
+    list.innerHTML = groups.map((g) => {
+      const members = PANELISTS.filter((p) => (p.group || "") === g.key);
+      if (!members.length) return "";
+      const head = g.title
+        ? `<div class="panelist-group-head">
+             <h3 class="panelist-group-title">${esc(g.title)}</h3>
+             <p class="panelist-group-blurb">${esc(g.blurb || "")}</p>
+           </div>`
+        : "";
+      return `
+        <section class="panelist-group ${esc(g.key)}">
+          ${head}
+          <ul class="panelist-grid">${members.map(card).join("")}</ul>
+        </section>`;
     }).join("");
   }
 
