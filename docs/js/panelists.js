@@ -24,7 +24,7 @@ const PANELISTS = [
     name: "Ron Balicki",
     style: "Martial Arts Research Systems",
     role: "Instructor under Dan Inosanto, actor and fight choreographer.",
-    url: "https://ronbalicki.com",
+    url: "https://marsonline.ronbalicki.com/",
     years: [2024, 2025]
   },
   {
